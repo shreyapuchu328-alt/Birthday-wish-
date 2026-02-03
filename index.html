@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday Sonu</title>
+<style>
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  text-align: center;
+  background: linear-gradient(135deg, #ffc1cc, #ffe0d4, #f8d5f5);
+  overflow-x: hidden;
+  position: relative;
+  color: #4a2c2c;
+}
+
+/* Sections */
+.section {
+  display: none;
+  padding: 40px 20px;
+  opacity: 0;
+  transition: opacity 1s ease;
+}
+.section.active {
+  display: block;
+  opacity: 1;
+}
+
+/* Cake + Candle */
+.cake-container {
+  position: relative;
+  margin-top: 40px;
+}
+.cake-container img {
+  width: 260px;
+  border-radius: 15px;
+}
+.candle {
+  position: absolute;
+  top: -40px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 14px;
+  height: 50px;
+  background: #ffb703;
+  border-radius: 4px;
+}
+.flame {
+  position: absolute;
+  top: -22px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 16px;
+  height: 22px;
+  background: orange;
+  border-radius: 50%;
+  filter: drop-shadow(0 0 6px orange);
+  animation: flicker 0.2s infinite;
+}
+@keyframes flicker {
+  0% { transform: translateX(-50%) scale(1); opacity:1; }
+  50% { transform: translateX(-50%) scale(0.9) rotate(2deg); opacity:0.9; }
+  100% { transform: translateX(-50%) scale(1) rotate(-2deg); opacity:1; }
+}
+
+/* Buttons */
+button {
+  margin-top: 30px;
+  padding: 12px 24px;
+  font-size: 16px;
+  background: #ff4d6d;
+  color: white;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+button:hover {
+  background: #ff2e55;
+  box-shadow: 0 0 8px #ff2e55;
+}
+
+/* Floating hearts/balloons/sparkles/fireworks */
+.floating {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9999;
+}
+.floating span {
+  position: absolute;
+  font-size: 24px;
+  animation: float linear infinite;
+}
+@keyframes float {
+  0% { transform: translateY(0) rotate(0deg); opacity:1; }
+  100% { transform: translateY(800px) rotate(360deg); opacity:0; }
+}
+
+/* Video */
+video {
+  width: 90%;
+  max-width: 400px;
+  border-radius: 15px;
+  margin-top: 20px;
+}
+
+/* Birthday Wish */
+#wishText {
+  font-size: 22px;
+  font-weight: 600;
+  color: #ff2e55;
+  text-shadow: 0 0 6px #ffb6c1;
+}
+</style>
+</head>
+<body>
+
+<!-- Floating animations container -->
+<div class="floating" id="floatingContainer"></div>
+
+<!-- 1️⃣ Cake Section -->
+<div class="section active" id="cakeSection">
+  <h2>Make a Wish 🎂</h2>
+  <div class="cake-container">
+    <div class="candle">
+      <div class="flame" id="flame"></div>
+    </div>
+    <img src="cake.jpg" alt="Birthday Cake">
+  </div>
+  <button onclick="blowCandle()">Blow the Candle</button>
+</div>
+
+<!-- 2️⃣ Video Section -->
+<div class="section" id="videoSection">
+  <h2>Special Video 💖</h2>
+  <video id="birthdayVideo" controls>
+    <source src="video.mp4" type="video/mp4">
+    Your browser does not support HTML5 video.
+  </video>
+  <br>
+  <button onclick="showWish()">Next</button>
+</div>
+
+<!-- 3️⃣ Birthday Wish Section -->
+<div class="section" id="wishSection">
+  <h2 id="wishText"></h2>
+  <button id="lastThingBtn" style="display:none;" onclick="showMessage()">One Last Thing 💌</button>
+</div>
+
+<!-- 4️⃣ Personal Message Section -->
+<div class="section" id="messageSection">
+  <p style="font-size:16px; line-height:1.8; max-width:700px; margin:auto;">
+𝐇𝐚𝐩𝐩𝐲 𝐛𝐢𝐫𝐭𝐡𝐝𝐚𝐲 𝐒𝐨𝐧𝐮🎂❤️🎉🧿<br>
+𝐓𝐡𝐚𝐧𝐤 𝐲𝐨𝐮 𝐚𝐦𝐚𝐫 𝐬𝐚𝐭𝐡𝐞 𝐞𝐭𝐨 𝐝𝐢𝐧 𝐭𝐡𝐚𝐤𝐚𝐫 𝐣𝐨𝐧𝐧𝐨.. 𝐚𝐦𝐢 𝐨𝐧𝐞𝐤 𝐛𝐢𝐫𝐨𝐤𝐭𝐨 𝐤𝐨𝐫𝐢 𝐭𝐨𝐦𝐚𝐲 𝐣𝐚𝐧𝐢. 𝐬𝐨𝐫𝐫𝐲 𝐛𝐚𝐛𝐮 𝐭𝐚𝐫 𝐣𝐨𝐧𝐧𝐨.. 𝐦𝐨𝐧 𝐭𝐡𝐞𝐤𝐞 𝐬𝐨𝐫𝐫𝐲 𝐬𝐨𝐧𝐚 ... 𝐩𝐥𝐞𝐚𝐬𝐞 𝐩𝐚𝐫𝐥𝐞 𝐭𝐡𝐞𝐤𝐞 𝐣𝐞𝐲𝐨. 𝐂𝐡𝐞𝐫𝐞 𝐣𝐚𝐨 𝐧𝐚.. 𝐯𝐚𝐥𝐨𝐛𝐚𝐬𝐢 𝐭𝐨𝐦𝐚𝐲❤️🧿<br>
+𝐑 𝐞𝐤𝐭𝐚 𝐤𝐨𝐭𝐡𝐚..<br>
+𝐕𝐚𝐥𝐨 𝐤𝐨𝐫𝐞 𝐭𝐡𝐚𝐤𝐛𝐞..𝐧𝐢𝐣𝐞𝐫 𝐤𝐡𝐞𝐲𝐚𝐥 𝐫𝐚𝐤𝐡𝐛𝐞..𝐤𝐚𝐲𝐝𝐚 𝐤𝐨𝐫𝐛𝐞 𝐧𝐚 𝐛𝐞𝐬𝐢 𝐭𝐡𝐢𝐤 𝐚𝐜𝐡𝐞.. 𝐦𝐨𝐧𝐞 𝐭𝐡𝐚𝐤𝐞 𝐣𝐞𝐧𝐨. 𝐑 𝐚𝐦𝐢 𝐤𝐢𝐧𝐭𝐮 𝐰𝐚𝐢𝐭 𝐤𝐨𝐫𝐛𝐨 𝐭𝐨𝐦𝐚𝐫 𝐚𝐬𝐚𝐫..<br>
+𝐈 𝐋𝐨𝐯𝐞 𝐲𝐨𝐮😊❤️🧿
+  </p>
+</div>
+
+<script>
+// Section Navigation
+function blowCandle() {
+  document.getElementById("flame").style.display = "none";
+  document.getElementById("cakeSection").classList.remove("active");
+  document.getElementById("videoSection").classList.add("active");
+  createFloating();
+}
+
+function showWish() {
+  document.getElementById("videoSection").classList.remove("active");
+  document.getElementById("wishSection").classList.add("active");
+  typeWish();
+}
+
+function showMessage() {
+  document.getElementById("wishSection").classList.remove("active");
+  document.getElementById("messageSection").classList.add("active");
+}
+
+// Floating hearts/balloons/sparkles/fireworks
+function createFloating() {
+  const container = document.getElementById("floatingContainer");
+  const emojis = ['❤️','🎈','✨','🎆','💖'];
+  for(let i=0;i<30;i++){
+    let span = document.createElement("span");
+    span.innerText = emojis[Math.floor(Math.random()*emojis.length)];
+    span.style.left = Math.random()*100 + "vw";
+    span.style.fontSize = (16 + Math.random()*20) + "px";
+    span.style.animationDuration = (3 + Math.random()*3) + "s";
+    span.style.animationDelay = (Math.random()*3) + "s";
+    container.appendChild(span);
+  }
+}
+
+// Typing animation for wish (word by word)
+const wishWords = "Happy birthday Goru🎂❤️🎉🧿𝐌𝐚𝐲 𝐚𝐥𝐥 𝐲𝐨𝐮𝐫 𝐝𝐫𝐞𝐚𝐦𝐬 𝐜𝐨𝐦𝐞 𝐭𝐫𝐮𝐞 𝐚𝐧𝐝 𝐲𝐨𝐮 𝐠𝐞𝐭 𝐞𝐯𝐞𝐫𝐲𝐭𝐡𝐢𝐧𝐠 𝐲𝐨𝐮 𝐭𝐫𝐮𝐥𝐲 𝐝𝐞𝐬𝐞𝐫𝐯𝐞—𝐥𝐨𝐯𝐞, 𝐡𝐚𝐩𝐩𝐢𝐧𝐞𝐬𝐬 & 𝐬𝐮𝐜𝐜𝐞𝐬𝐬.☺️🤗<br><br> ".split(" ");
+let currentWord = 0;
+function typeWish() {
+  const wishText = document.getElementById("wishText");
+  const btn = document.getElementById("lastThingBtn");
+  if(currentWord < wishWords.length){
+    wishText.innerHTML += wishWords[currentWord] + " ";
+    currentWord++;
+    setTimeout(typeWish, 400);
+  } else {
+    btn.style.display = "inline-block";
+  }
+}
+</script>
+</body>
+</html>
